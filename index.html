@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anvik Farms — Farm stay at Patpanhala, Kolhapur</title>
+<meta name="description" content="A working farm and farm stay at Patpanhala, an hour west of Kolhapur in the Sahyadri. Passion fruit orchard, bamboo cottages, beekeeping, tractor rides, trekking, bird watching and campfires. Fresh farm produce.">
+<meta property="og:title" content="Anvik Farms — Patpanhala, Kolhapur">
+<meta property="og:description" content="A working farm in the Sahyadri, where the day is set by what is ripe.">
+<meta property="og:image" content="images/hero.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,700&family=Karla:wght@300;400;500;700&family=Tiro+Devanagari+Marathi&display=swap" rel="stylesheet">
+
+<style>
+/* ───────────────────────────────────────────────
+   ANVIK FARMS
+   Palette taken off the farm itself: the oxide-red
+   farmhouse wall with its white line drawings, the
+   laterite track, the cane fields, the basalt hills.
+   ─────────────────────────────────────────────── */
+:root{
+  --oxide:#9B3521;      /* the painted farmhouse wall */
+  --oxide-dp:#7A2716;
+  --chalk:#F6F3E8;      /* the white line art on it */
+  --basalt:#171A12;
+  --basalt-2:#242A1B;
+  --leaf:#425C2B;
+  --leaf-lt:#7C9A58;
+  --laterite:#B9744A;
+  --gold:#D9A22B;
+  --stone:#E9E7DA;      /* page ground */
+  --paper:#F5F3E9;
+  --rule:rgba(23,26,18,.15);
+
+  --display:"Fraunces",Georgia,serif;
+  --body:"Karla","Helvetica Neue",Arial,sans-serif;
+  --deva:"Tiro Devanagari Marathi",serif;
+
+  --pad:clamp(20px,5vw,64px);
+  --maxw:1260px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+body{margin:0;background:var(--paper);color:var(--basalt);
+  font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.06;margin:0;
+  font-variation-settings:"SOFT" 40,"WONK" 1}
+p{margin:0 0 1em}p:last-child{margin-bottom:0}
+:focus-visible{outline:2.5px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad)}
+.deva{font-family:var(--deva)}
+.sec{padding-block:clamp(64px,9vw,124px)}
+.sec-title{font-size:clamp(34px,5.4vw,62px);letter-spacing:-.015em;max-width:17ch}
+.lede{font-size:clamp(18px,2vw,21px);max-width:62ch;color:#3B4030;margin-top:22px}
+.eyebrow{font-size:12px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;
+  color:var(--oxide);margin:0 0 18px;display:flex;align-items:center;gap:12px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--rule);max-width:110px}
+
+.btn{display:inline-block;padding:14px 26px;border-radius:2px;text-decoration:none;
+  font-weight:700;font-size:15px;border:1.5px solid transparent;
+  transition:transform .18s,background .18s,color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn-solid{background:var(--gold);color:var(--basalt)}
+.btn-solid:hover{background:#EDB63C}
+.btn-ghost{border-color:rgba(246,243,232,.45);color:var(--chalk)}
+.btn-ghost:hover{background:rgba(246,243,232,.1)}
+.btn-line{border-color:var(--basalt);color:var(--basalt)}
+.btn-line:hover{background:var(--basalt);color:var(--chalk)}
+.btn-chalk{background:var(--chalk);color:var(--oxide-dp)}
+
+/* ── header ── */
+header{position:sticky;top:0;z-index:60;background:rgba(245,243,233,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.bar{display:flex;align-items:center;gap:26px;height:66px;max-width:var(--maxw);
+  margin:0 auto;padding-inline:var(--pad)}
+.brand{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:-.02em;
+  text-decoration:none;white-space:nowrap}
+.brand span{color:var(--oxide)}
+nav{margin-left:auto;display:flex;gap:24px;flex-wrap:wrap}
+nav a{font-size:14px;text-decoration:none;color:#3B4030;padding-block:4px;
+  border-bottom:1.5px solid transparent;transition:border-color .2s,color .2s}
+nav a:hover,nav a:focus-visible{color:var(--basalt);border-color:var(--oxide)}
+@media(max-width:960px){nav{display:none}}
+
+/* ── hero ── */
+.hero{position:relative;background:var(--basalt);color:var(--chalk);overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:.62;transition:opacity .75s ease}
+.hero-img img.off{opacity:0}
+@media (prefers-reduced-motion:reduce){.hero-img img{transition:none}}
+.hero::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(23,26,18,.68) 0%,rgba(23,26,18,.22) 40%,rgba(23,26,18,.93) 100%)}
+.hero-in{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;
+  padding:clamp(84px,14vw,164px) var(--pad) 0}
+.hero h1{font-size:clamp(48px,10.5vw,122px);letter-spacing:-.035em;color:#fff}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .deva-name{font-family:var(--deva);font-size:clamp(19px,3.2vw,32px);
+  color:var(--leaf-lt);margin:14px 0 0}
+.hero-sub{max-width:47ch;margin-top:26px;font-size:clamp(17px,2vw,20px);color:#DEDCCA}
+.pin{display:inline-flex;align-items:center;gap:9px;margin-top:28px;font-size:13px;
+  letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#BCBFA8}
+.pin::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--gold);
+  box-shadow:0 0 0 5px rgba(217,162,43,.25)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+
+/* ── SIGNATURE: the farm year ── */
+.band{position:relative;z-index:2;margin-top:clamp(52px,9vw,92px);
+  border-top:1px solid rgba(246,243,232,.2);background:rgba(23,26,18,.6)}
+.band-in{max-width:var(--maxw);margin:0 auto;padding:22px var(--pad) 0}
+.band-lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#9DA28A;
+  font-weight:700;margin-bottom:14px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:1px;background:rgba(246,243,232,.16)}
+.m{background:var(--basalt);padding:13px 8px 15px;text-align:center;
+  border-bottom:3px solid transparent;transition:background .2s}
+.m b{display:block;font-family:var(--display);font-size:13px;font-weight:500;color:#C9CCB5}
+.m i{display:block;font-style:normal;font-size:10px;line-height:1.35;margin-top:6px;
+  color:#82876F;letter-spacing:.02em}
+.m.on{background:var(--leaf);border-bottom-color:var(--gold)}
+.m.on b{color:#fff;font-weight:700}
+.m.on i{color:#E4E9D2}
+.m{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.m:hover{background:var(--basalt-2)}
+.m.on:hover{background:var(--leaf)}
+.band-note{padding:20px 0 26px;font-size:clamp(16px,2vw,19px);color:#DEDCCA;max-width:62ch}
+.band-note strong{color:var(--gold)}
+@media(max-width:840px){
+  .months{grid-template-columns:repeat(12,minmax(74px,1fr));overflow-x:auto;scrollbar-width:thin}
+}
+
+/* ── about ── */
+.about{background:var(--stone)}
+.about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,68px);align-items:start}
+@media(max-width:920px){.about-grid{grid-template-columns:1fr}}
+.about figure{margin:0}
+.about figure img{width:100%;object-fit:cover}
+.about figcaption{font-size:13px;color:#6E6A56;margin-top:10px}
+.facts{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--rule)}
+.facts li{display:flex;gap:20px;padding:15px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.facts b{font-family:var(--display);font-size:15px;min-width:148px;color:var(--oxide);font-weight:700}
+
+/* ── reach ── */
+.reach{background:var(--basalt);color:var(--chalk)}
+.reach .sec-title,.reach h3{color:#fff}
+.reach .lede{color:#C6C9B2}
+.reach .eyebrow{color:var(--gold)}
+.reach .eyebrow::after{background:rgba(246,243,232,.22)}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;
+  background:rgba(246,243,232,.16);margin-top:44px}
+.route{background:var(--basalt);padding:24px 22px 28px}
+.route .km{font-family:var(--display);font-size:36px;font-weight:300;color:var(--gold);
+  letter-spacing:-.03em;line-height:1}
+.route .from{font-size:15px;font-weight:700;margin-top:10px;color:#fff}
+.route .via{font-size:13.5px;color:#91967D;margin-top:5px;line-height:1.5}
+.gates{margin-top:50px;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:32px}
+.gate h3{font-size:21px;margin-bottom:10px}
+.gate p{font-size:15px;color:#B7BBA4}
+.poi{margin-top:56px}
+.poi h3{font-size:24px;color:#fff}
+.poi p.sub{font-size:15px;color:#B7BBA4;margin-top:8px;max-width:56ch}
+.poi ol{list-style:none;padding:0;margin:26px 0 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));column-gap:clamp(24px,4vw,54px)}
+.poi li{display:flex;align-items:baseline;gap:14px;padding:14px 0;
+  border-bottom:1px solid rgba(246,243,232,.2)}
+.poi .nm{font-family:var(--display);font-size:17px;color:#fff;font-weight:500}
+.poi .dot{flex:1;border-bottom:1px dotted rgba(246,243,232,.32);transform:translateY(-4px)}
+.poi .ds{font-size:14px;color:var(--gold);font-weight:700;white-space:nowrap}
+.poi .ds em{font-style:normal;color:#8F947C;font-weight:400}
+.map-wrap{margin-top:44px;border:1px solid rgba(246,243,232,.22)}
+.map-wrap iframe{display:block;width:100%;height:380px;border:0;filter:saturate(.85)}
+
+/* ── stay ── */
+.stays{display:grid;grid-template-columns:repeat(auto-fit,minmax(288px,1fr));
+  gap:clamp(22px,3vw,34px);margin-top:50px}
+.stay{background:var(--stone);display:flex;flex-direction:column}
+.stay img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.stay-b{padding:26px 26px 30px;flex:1;display:flex;flex-direction:column}
+.stay h3{font-size:25px;margin-bottom:8px}
+.stay .cap{font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:var(--oxide);
+  font-weight:700;margin-bottom:14px}
+.stay p{font-size:15.5px;color:#40452F}
+.stay ul{list-style:none;padding:0;margin:18px 0 0;font-size:14.5px;color:#4B503E}
+.stay li{padding:6px 0 6px 20px;position:relative}
+.stay li::before{content:"";position:absolute;left:0;top:14px;width:8px;height:1.5px;background:var(--laterite)}
+.incl{margin-top:42px;padding:30px;border:1px solid var(--rule);background:var(--stone)}
+.incl h3{font-size:20px;margin-bottom:12px}
+.incl p{font-size:15.5px;color:#40452F}
+
+/* ── SIGNATURE 2: the wall. Amenities painted on oxide, chalk-line rules ── */
+.wall{background:var(--oxide);color:var(--chalk);position:relative}
+.wall::before{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;
+  background:var(--oxide-dp)}
+.wall .sec-title{color:#fff}
+.wall .lede{color:#F1DACF}
+.wall .eyebrow{color:#F0C9B8}
+.wall .eyebrow::after{background:rgba(246,243,232,.4)}
+.chalkline{margin-top:44px;width:100%;height:22px;overflow:visible}
+.chalkline path{fill:none;stroke:var(--chalk);stroke-width:2.2;stroke-linecap:round;opacity:.85}
+.acts{list-style:none;padding:0;margin:8px 0 0;
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));
+  column-gap:clamp(24px,4vw,54px)}
+.acts li{padding:22px 0;border-bottom:1px solid rgba(246,243,232,.34)}
+.acts h3{font-size:22px;color:#fff;letter-spacing:-.01em}
+.acts .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;
+  color:#F3C9B6;margin:9px 0 7px}
+.acts p{font-size:14.8px;color:#F0D9CE;line-height:1.55}
+.wall-foot{margin-top:44px;font-size:15.5px;color:#F1DACF;max-width:60ch;position:relative;z-index:2}
+
+/* ── gallery ── */
+.gal{background:var(--stone)}
+.gal-grid{margin-top:44px;display:grid;gap:12px;
+  grid-template-columns:repeat(4,1fr);grid-auto-rows:190px}
+.gal-grid figure{margin:0;position:relative;overflow:hidden}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.gal-grid figure:hover img{transform:scale(1.045)}
+.gal-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 14px 11px;
+  font-size:12.5px;letter-spacing:.04em;color:#fff;
+  background:linear-gradient(transparent,rgba(23,26,18,.8))}
+.w2{grid-column:span 2}.h2{grid-row:span 2}
+@media(max-width:900px){.gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}}
+@media(max-width:520px){.gal-grid{grid-template-columns:1fr}.w2,.h2{grid-column:auto;grid-row:auto}}
+
+/* ── shop ── */
+.shop{background:var(--basalt);color:var(--chalk)}
+.shop .sec-title{color:#fff}.shop .lede{color:#C6C9B2}
+.shop .eyebrow{color:var(--gold)}
+.shop .eyebrow::after{background:rgba(246,243,232,.22)}
+.goods{display:grid;grid-template-columns:repeat(auto-fill,minmax(232px,1fr));gap:1px;
+  background:rgba(246,243,232,.18);margin-top:48px}
+.good{background:var(--basalt);padding:24px 22px 28px}
+.good h3{font-size:20px;color:#fff}
+.good .season{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  font-weight:700;margin-top:9px}
+.good p{font-size:14.5px;color:#ABB097;margin-top:11px}
+.order{margin-top:46px;padding:32px;border:1px solid rgba(246,243,232,.22);
+  display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.order h3{font-size:24px;color:#fff;max-width:22ch}
+.order p{font-size:15px;color:#ABB097;margin-top:10px;max-width:46ch}
+
+/* ── footer ── */
+footer{background:var(--stone);border-top:3px solid var(--oxide)}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:44px;padding-block:clamp(52px,7vw,84px)}
+@media(max-width:840px){.f-grid{grid-template-columns:1fr;gap:34px}}
+.f-grid h3{font-size:16px;margin-bottom:16px;font-weight:700}
+.f-grid p,.f-grid a{font-size:15px;color:#42472F;line-height:1.75}
+.f-brand{font-family:var(--display);font-size:clamp(30px,4.5vw,44px);font-weight:700;letter-spacing:-.03em}
+.f-brand span{color:var(--oxide)}
+.f-deva{font-family:var(--deva);color:var(--leaf);font-size:19px;margin-top:6px}
+.f-list{list-style:none;padding:0;margin:0}
+.f-list a{text-decoration:none;border-bottom:1px solid transparent}
+.f-list a:hover{border-color:var(--oxide)}
+.colophon{border-top:1px solid var(--rule);padding-block:22px;display:flex;flex-wrap:wrap;
+  gap:14px;justify-content:space-between;font-size:13px;color:#6E6A56}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="bar">
+    <a class="brand" href="#top">Anvik<span>.</span>Farms</a>
+    <nav>
+      <a href="#about">About us</a>
+      <a href="#reach">How to reach</a>
+      <a href="#stay">Accommodation</a>
+      <a href="#do">Things to do</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#shop">Farm produce</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <div class="hero-img">
+    <img id="hL0" src="images/hero.jpg" alt="The passion fruit pergola at Anvik Farms, heavy with fruit, with bamboo seats underneath and the valley beyond" fetchpriority="high">
+    <img id="hL1" alt="" aria-hidden="true" class="off">
+  </div>
+  <div class="hero-in">
+    <h1>Anvik<em>.</em><br>Farms</h1>
+    <p class="deva-name">अन्विक फार्म्स · पाटपन्हाळा, कोल्हापूर</p>
+    <p class="hero-sub">A working farm an hour west of Kolhapur, where the day is set by what is ripe. Sit under the passion fruit, ride out to the far field, and sleep in a bamboo house on the ridge.</p>
+    <p class="pin">Patpanhala &nbsp;·&nbsp; Kolhapur &nbsp;·&nbsp; Maharashtra</p>
+    <div class="hero-cta">
+      <a class="btn btn-solid" href="#contact">Check dates</a>
+      <a class="btn btn-ghost" href="#do">See what's on the farm</a>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="band-in">
+      <p class="band-lbl">The farm year — hover or tap a month</p>
+      <div class="months" id="months"></div>
+      <p class="band-note" id="bandNote"></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ABOUT ══ -->
+<section class="sec about" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="rv">
+        <p class="eyebrow">About us</p>
+        <h2 class="sec-title">A farm first. Everything else grew around it.</h2>
+        <p class="lede">Anvik Farms sits at Bandrewadi in Patpanhala, an hour west of Kolhapur where the land climbs into the Sahyadri — red laterite soil, sugarcane and sunflower in the flat, fruit on the terraces, and hills on every horizon.</p>
+        <p style="margin-top:22px;max-width:60ch">We farm here through the year. The stay came later, because guests who visited kept asking to come back at harvest, so we put up bamboo houses on the ridge and painted the old farmhouse red. The white drawings on its walls are of the work that happens a few steps away.</p>
+        <p style="max-width:60ch">Nothing here is a set piece. If the passion fruit is on, you will eat it under the vine. If it is the monsoon, you will plant in the mud. The farm decides the day; we just make room for you in it.</p>
+        <ul class="facts">
+          <li><b>Where</b><span>522, Bandrewadi, Patpanhala, Kolhapur, Maharashtra 416205</span></li>
+          <li><b>Setting</b><span>Orchard, sugarcane and sunflower land on a ridge in the Sahyadri</span></li>
+          <li><b>Best for</b><span>Families with children, small groups, weekends from Kolhapur, Pune and Belagavi</span></li>
+          <li><b>Season</b><span>Open all year — June to September is the green, wet, waterfall season</span></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <figure>
+          <img src="images/land.jpg" alt="Green fields on the ridge at Anvik Farms with the Sahyadri hills behind" style="aspect-ratio:4/3" loading="lazy">
+          <figcaption>The ridge field, looking towards the village and the hills.</figcaption>
+        </figure>
+        <figure style="margin-top:24px">
+          <img src="images/mural.jpg" alt="White line drawing of two farmers harvesting, painted on the red farmhouse wall" style="aspect-ratio:4/3" loading="lazy">
+          <figcaption>The farmhouse wall — the harvest, drawn in one line.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW TO REACH ══ -->
+<section class="sec reach" id="reach">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">How to reach</p>
+      <h2 class="sec-title">An hour west of Kolhapur, then a short farm track.</h2>
+      <p class="lede">The farm is at Bandrewadi in Patpanhala, roughly 32 km west of Kolhapur as the road climbs into the hills. The last stretch is a laterite farm road — fine for any car in dry weather, and best taken slowly in the monsoon. Message us and we will send a live pin and directions for the final turn.</p>
+    </div>
+
+    <div class="routes rv">
+      <div class="route"><div class="km">32 km</div><div class="from">Kolhapur</div><div class="via">About 1 hour</div></div>
+      <div class="route"><div class="km">160 km</div><div class="from">Belagavi</div><div class="via">About 4 hours</div></div>
+      <div class="route"><div class="km">240 km</div><div class="from">Pune</div><div class="via">About 5 hours</div></div>
+      <div class="route"><div class="km">250 km</div><div class="from">Goa</div><div class="via">About 5 hours</div></div>
+      <div class="route"><div class="km">350 km</div><div class="from">Mumbai</div><div class="via">About 7 hours</div></div>
+    </div>
+
+    <div class="gates rv">
+      <div class="gate"><h3>By train</h3><p>Kolhapur (CSMT Kolhapur) is the nearest station, about 32 km and an hour away, with direct trains from Mumbai, Pune, Bengaluru and Tirupati. Autos and taxis wait outside; we can also arrange a pickup.</p></div>
+      <div class="gate"><h3>By air</h3><p>Kolhapur airport (KLH) is the closest, a little over an hour away, with flights from Mumbai, Hyderabad and Bengaluru. Belagavi (IXG) at about 160 km and Pune (PNQ) at about 240 km are the larger alternatives.</p></div>
+      <div class="gate"><h3>By road</h3><p>State buses run through the day from Kolhapur CBS in this direction. Get down at Patpanhala and call us — the farm is a few minutes from the stop and we will come across for you.</p></div>
+      <div class="gate"><h3>Pickups</h3><p>Send us your train, bus or flight number when you book. Pickup from Kolhapur station, CBS or the airport can be arranged at a fixed charge.</p></div>
+    </div>
+
+    <div class="poi rv">
+      <h3>Worth a day out</h3>
+      <p class="sub">Places our guests drive to and come back for dinner. We will tell you which road is best in which season, and pack something for the way.</p>
+      <ol>
+        <li><span class="nm">Barki Falls</span><span class="dot"></span><span class="ds">18 km <em>· 30 min</em></span></li>
+        <li><span class="nm">Anuskura Ghat</span><span class="dot"></span><span class="ds">30 km <em>· 45 min</em></span></li>
+        <li><span class="nm">Panhala Fort</span><span class="dot"></span><span class="ds">40 km <em>· 1 hr</em></span></li>
+        <li><span class="nm">Jotiba Temple</span><span class="dot"></span><span class="ds">40 km <em>· 1 hr</em></span></li>
+        <li><span class="nm">Mahalakshmi (Ambabai) Temple</span><span class="dot"></span><span class="ds">40 km <em>· 1 hr</em></span></li>
+        <li><span class="nm">Rautwadi Falls</span><span class="dot"></span><span class="ds">70 km <em>· 2 hrs</em></span></li>
+      </ol>
+    </div>
+
+    <div class="map-wrap rv">
+      <iframe title="Map to Anvik Farms, Patpanhala, Kolhapur"
+        src="https://www.google.com/maps?q=16.7602802,73.9359796&z=13&output=embed"
+        loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ACCOMMODATION ══ -->
+<section class="sec" id="stay">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Accommodation at the farm</p>
+      <h2 class="sec-title">Bamboo on the ridge, or a red room by the courtyard.</h2>
+      <p class="lede">A small number of rooms, so the farm never feels crowded. Hot water, clean linen, mosquito screens and power backup throughout.</p>
+    </div>
+
+    <div class="stays">
+      <article class="stay rv">
+        <img src="images/stay-bamboo.jpg" alt="Bamboo cottage on stilts at Anvik Farms, with a deck looking over the valley" loading="lazy">
+        <div class="stay-b">
+          <p class="cap">Sleeps 2–4</p>
+          <h3>Bamboo house</h3>
+          <p>Built of cane and raised on stilts at the edge of the ridge, with a deck that looks straight down the valley. The quietest thing we have, and the one everyone asks for.</p>
+          <ul>
+            <li>Private deck over the fields</li>
+            <li>Double bed with extra mattresses</li>
+            <li>Attached bathroom, hot water</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stay rv">
+        <img src="images/stay-farmhouse.jpg" alt="The red farmhouse at Anvik Farms with white line drawings and a long veranda" loading="lazy">
+        <div class="stay-b">
+          <p class="cap">Sleeps 2–3 each</p>
+          <h3>Farmhouse rooms</h3>
+          <p>Rooms along the red veranda, opening onto the courtyard where the fire is lit. Step outside your door and you are on the farm.</p>
+          <ul>
+            <li>Shared veranda with the wall drawings</li>
+            <li>Double bed, extra mattress on request</li>
+            <li>Attached bathroom, hot water</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="stay rv">
+        <img src="images/stay-room.jpg" alt="Room interior at Anvik Farms with a wooden diwan, bolsters and folk paintings on white walls" loading="lazy">
+        <div class="stay-b">
+          <p class="cap">Common room</p>
+          <h3>Inside</h3>
+          <p>Whitewashed walls, a wooden diwan to sprawl on, folk paintings and a ceiling fan. This is where the books and board games live, and where the afternoon goes.</p>
+          <ul>
+            <li>Books, carrom and board games</li>
+            <li>Cool through the summer afternoon</li>
+            <li>Opens onto the veranda</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="incl rv">
+      <h3>What a stay includes</h3>
+      <p>All meals are home-cooked from the farm and served family-style — Kolhapuri food, a village breakfast, and whatever is being harvested that week. Tariffs cover the stay, meals, and the farm activities running in that season. Tell us in advance about any dietary needs and we will cook to them.</p>
+      <p style="margin-top:16px"><a class="btn btn-line" href="#contact">Ask for tariffs and availability</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AMENITIES — painted on the wall ══ -->
+<section class="sec wall" id="do">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Amenities at the farm</p>
+      <h2 class="sec-title">Twelve things to do, and no schedule to keep.</h2>
+      <p class="lede">Some of it depends on the season and the weather — the farm work especially. Nothing is timed or ticketed. Tell us at breakfast what you feel like doing and we will set it up.</p>
+      <svg class="chalkline" viewBox="0 0 1200 22" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 16 C 90 4, 150 20, 240 12 S 400 2, 500 14 S 660 22, 760 10 S 930 2, 1030 15 S 1140 20, 1200 11"/>
+      </svg>
+    </div>
+    <ul class="acts" id="acts"></ul>
+    <p class="wall-foot rv">Ask also about the kitchen — kneading bhakri, roasting groundnut, or pressing sugarcane by hand when the crop is in.</p>
+  </div>
+</section>
+
+<!-- ══ GALLERY ══ -->
+<section class="sec gal" id="gallery">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">The farm</p>
+      <h2 class="sec-title">Photographs from around the year.</h2>
+    </div>
+    <div class="gal-grid rv">
+      <figure class="w2 h2"><img src="images/sunflowers.jpg" alt="Sunflower field in front of village houses and blue hills at Anvik Farms" loading="lazy"><figcaption>Sunflowers below the house, monsoon dusk</figcaption></figure>
+      <figure><img src="images/bees.jpg" alt="A beekeeper in a veil standing beside a green hive box at the field edge" loading="lazy"><figcaption>Opening a hive</figcaption></figure>
+      <figure><img src="images/sunset.jpg" alt="Sun setting behind the hills with a bamboo hut on the laterite slope" loading="lazy"><figcaption>Sunset over the ridge</figcaption></figure>
+      <figure class="w2"><img src="images/porch.jpg" alt="The long red veranda of the farmhouse with white line drawings of farmers" loading="lazy"><figcaption>The veranda, drawn in one line</figcaption></figure>
+      <figure><img src="images/sun-leaves.jpg" alt="Mango leaves silhouetted against an orange sun" loading="lazy"><figcaption>Last light through the mango</figcaption></figure>
+      <figure><img src="images/night.jpg" alt="The bamboo house lit up at night on the dark ridge" loading="lazy"><figcaption>The bamboo house after dark</figcaption></figure>
+      <figure><img src="images/valley.jpg" alt="Village houses and haystacks among green fields with hills behind" loading="lazy"><figcaption>The valley from the top field</figcaption></figure>
+      <figure><img src="images/dusk-trees.jpg" alt="Young teak saplings silhouetted against a pale dusk sky" loading="lazy"><figcaption>Saplings at dusk</figcaption></figure>
+      <figure><img src="images/bud.jpg" alt="A sunflower opening, lit from the side" loading="lazy"><figcaption>A sunflower opening</figcaption></figure>
+      <figure class="w2"><img src="images/courtyard.jpg" alt="The farmhouse and courtyard on a clear winter morning" loading="lazy"><figcaption>The courtyard on a clear winter morning</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUY FARM PRODUCE ══ -->
+<section class="sec shop" id="shop">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Buy farm produce</p>
+      <h2 class="sec-title">Take the farm home with you.</h2>
+      <p class="lede">Everything below is grown or made here. Guests carry it back from the farm; if you are not visiting, we courier within Maharashtra and to most metros. Stock follows the season, so ask before you plan a large order.</p>
+    </div>
+
+    <div class="goods">
+      <div class="good"><h3>Sugarcane &amp; jaggery</h3><p class="season">January</p><p>From the flat land below the house. Cane by the bundle in season, and jaggery made from it without chemical clarifiers.</p></div>
+      <div class="good"><h3>Passion fruit</h3><p class="season">February – March</p><p>Off the pergola you sat under. Whole fruit, and pulp when the crop is heavy.</p></div>
+      <div class="good"><h3>Chiku</h3><p class="season">March</p><p>Sapota picked ripe off the terrace trees, packed the day it comes off.</p></div>
+      <div class="good"><h3>Mangoes</h3><p class="season">April</p><p>Tree-ripened and naturally matured. Boxes go out in order of booking.</p></div>
+      <div class="good"><h3>Watermelon</h3><p class="season">May</p><p>Cut from the field the morning it leaves. Heavy, so mostly for guests carrying it back.</p></div>
+      <div class="good"><h3>Groundnut</h3><p class="season">June</p><p>Fresh from the ground, raw or roasted the same evening.</p></div>
+      <div class="good"><h3>Dragon fruit</h3><p class="season">July</p><p>A small crop, and it goes quickly — ask ahead if you want a box.</p></div>
+      <div class="good"><h3>Papaya</h3><p class="season">August</p><p>Picked at the turn, so it ripens on your kitchen counter rather than in transit.</p></div>
+      <div class="good"><h3>Rice</h3><p class="season">September – October</p><p>Paddy from the lower fields, hand-harvested and milled in small lots.</p></div>
+      <div class="good"><h3>Sunflower oil</h3><p class="season">October onwards</p><p>Cold-pressed from our own crop in small batches.</p></div>
+      <div class="good"><h3>Avocado</h3><p class="season">November</p><p>Young trees and a limited yield, sold to whoever asks first.</p></div>
+      <div class="good"><h3>Bananas</h3><p class="season">December</p><p>Cut by the bunch, ripened naturally, no carbide.</p></div>
+      <div class="good"><h3>Raw honey</h3><p class="season">Year round, limited</p><p>From our own boxes at the field edge. Unheated, so it will crystallise — that is the point.</p></div>
+    </div>
+
+    <div class="order rv">
+      <div>
+        <h3>Order on WhatsApp</h3>
+        <p>Send us the item and quantity and we will confirm the current rate, packing and courier charges the same day.</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn btn-solid" href="https://wa.me/919960985538?text=Hello%20Anvik%20Farms%2C%20I%27d%20like%20to%20order%20farm%20produce." target="_blank" rel="noopener">Message us</a>
+        <a class="btn btn-ghost" href="tel:+919960985538">Call the farm</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer id="contact">
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <p class="f-brand">Anvik<span>.</span>Farms</p>
+        <p class="f-deva">अन्विक फार्म्स</p>
+        <p style="margin-top:18px;max-width:34ch">522, Bandrewadi, Patpanhala,<br>Kolhapur, Maharashtra 416205<br>India</p>
+        <p style="margin-top:18px"><a class="btn btn-line" href="https://wa.me/919960985538?text=Hello%20Anvik%20Farms%2C%20I%27d%20like%20to%20check%20availability." target="_blank" rel="noopener">Check dates on WhatsApp</a></p>
+      </div>
+      <div>
+        <h3>Get in touch</h3>
+        <ul class="f-list">
+          <li><a href="tel:+919960985538">+91 99609 85538</a></li>
+          <li><a href="https://wa.me/919960985538" target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li style="margin-top:10px;color:#6E6A56;font-size:14px">Calls answered 8 am – 9 pm</li>
+        </ul>
+      </div>
+      <div>
+        <h3>On the farm</h3>
+        <ul class="f-list">
+          <li><a href="#about">About us</a></li>
+          <li><a href="#reach">How to reach</a></li>
+          <li><a href="#stay">Accommodation</a></li>
+          <li><a href="#do">Things to do</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#shop">Buy farm produce</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="colophon">
+      <span>© <span id="yr"></span> Anvik Farms, Bandrewadi, Patpanhala, Kolhapur.</span>
+      <span>Farm stay · orchard · working agriculture</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── The farm year ── */
+const YEAR=[
+ {m:"Jan",img:"month-jan",fb:"land",s:"Sugarcane",note:"<strong>Sugarcane.</strong> The cane comes off the flat land and heads for the crusher. Cold mornings, clear skies, and the best month of the year for a campfire."},
+ {m:"Feb",img:"month-feb",fb:"hero",s:"Passion fruit",note:"<strong>Passion fruit.</strong> The pergola is heavy with it — sit underneath, pick what is within reach, and drink the rest cold."},
+ {m:"Mar",img:"month-mar",fb:"sun-leaves",s:"Chiku",note:"<strong>Chiku.</strong> Sapota comes ripe on the terraces. Warm days, cool nights, and the easiest walking weather of the year."},
+ {m:"Apr",img:"month-apr",fb:"sun-leaves",s:"Mangoes",note:"<strong>Mangoes.</strong> The sweetest month on the farm — bring a bag, you will not leave empty-handed."},
+ {m:"May",img:"month-may",fb:"sunset",s:"Watermelon",note:"<strong>Watermelon.</strong> Cut in the field and eaten there, still warm from the sun. Everything else is waiting for the rain."},
+ {m:"Jun",img:"month-jun",fb:"land",s:"Groundnut",note:"<strong>Groundnut, and the first rain.</strong> The laterite turns dark red and the whole ridge is green inside a fortnight."},
+ {m:"Jul",img:"month-jul",fb:"valley",s:"Dragon fruit",note:"<strong>Dragon fruit.</strong> The strangest crop we grow, and the one children want to photograph. Streams are at their fullest this month."},
+ {m:"Aug",img:"month-aug",fb:"valley",s:"Papaya",note:"<strong>Papaya.</strong> Everything is green and wet — jungle strolls, frogs at night, a fire indoors, and trekking that is slippery but spectacular."},
+ {m:"Sep",img:"month-sep",fb:"valley",s:"Paddy",note:"<strong>Paddy.</strong> The grain fills out and the rain eases. Best month of the year for bird watching, as the migrants begin to arrive."},
+ {m:"Oct",img:"month-oct",fb:"sunflowers",s:"Sunflower",note:"<strong>Sunflower.</strong> The field below the house turns yellow end to end. Bring a camera and get up early."},
+ {m:"Nov",img:"month-nov",fb:"dusk-trees",s:"Avocado",note:"<strong>Avocado.</strong> Cool nights and long campfires, with the clearest air of the year over the hills."},
+ {m:"Dec",img:"month-dec",fb:"courtyard",s:"Banana",note:"<strong>Banana, and the cane getting ready.</strong> Star-heavy skies, and the passion fruit just starting to colour on the pergola."}
+];
+const monthsEl=document.getElementById("months"),noteEl=document.getElementById("bandNote"),
+      L=[document.getElementById("hL0"),document.getElementById("hL1")],
+      now=new Date().getMonth();
+let topIdx=0, shown=null;
+
+/* Resolve each month's photo: use images/month-<mon>.jpg if you've added one,
+   otherwise fall back to an existing farm photo. Drop a file in and it just works. */
+function resolve(d){
+  return new Promise(res=>{
+    const t=new Image();
+    t.onload =()=>res("images/"+d.img+".jpg");
+    t.onerror=()=>res("images/"+d.fb+".jpg");
+    t.src="images/"+d.img+".jpg";
+  });
+}
+
+function setHero(src){
+  if(!src || src===shown) return;
+  shown=src;
+  const next=L[1-topIdx], cur=L[topIdx];
+  const go=()=>{ next.classList.remove("off"); cur.classList.add("off"); topIdx=1-topIdx; };
+  if(next.getAttribute("src")===src){ go(); return; }
+  next.onload=go;
+  next.setAttribute("src",src);
+}
+
+YEAR.forEach((d,i)=>{
+  const el=document.createElement("div");
+  el.className="m"+(i===now?" on":"");
+  el.innerHTML=`<b>${d.m}</b><i>${d.s}</i>`;
+  el.tabIndex=0;
+  const show=()=>{ noteEl.innerHTML=d.note; setHero(d.src); };
+  const rest=()=>{ const n=YEAR[now]; noteEl.innerHTML=n.note; setHero(n.src); };
+  el.addEventListener("mouseenter",show);
+  el.addEventListener("mouseleave",rest);
+  el.addEventListener("focus",show);
+  el.addEventListener("blur",rest);
+  el.addEventListener("click",show);          /* touch: tap to change, stays put */
+  monthsEl.appendChild(el);
+});
+noteEl.innerHTML=YEAR[now].note;
+
+/* preload everything, then settle on the current month */
+Promise.all(YEAR.map(resolve)).then(srcs=>{
+  srcs.forEach((src,i)=>{ YEAR[i].src=src; new Image().src=src; });
+  setHero(YEAR[now].src);
+});
+
+/* ── Amenities ── */
+const ACTS=[
+ ["Fruit picking","Season dependent","Passion fruit off the pergola, then chiku, mango, watermelon, dragon fruit, papaya, avocado and banana as the year turns. Pick it, eat it standing there, carry the rest back."],
+ ["Farming &amp; harvesting","Season dependent","Plant with the first rain in June, cut paddy in September, harvest sunflower in October, and watch the cane go to the crusher in January. Real work, done at your pace."],
+ ["Tractor ride","Daily","Out through the fields to the far boundary and back. The children never get off after one round, so we plan for three."],
+ ["Trekking","Morning · guided","Trails along the ridges and down towards the falls, from an easy hour to a half-day climb. Best just after the rains, when the streams are running."],
+ ["Bird watching","Dawn &amp; dusk","Hornbills, barbets, bee-eaters, paradise flycatchers, owls after dark, and the migrants that arrive from September. Binoculars and a list at the farmhouse."],
+ ["Beekeeping","With a beekeeper","Open a hive with us in full veil, see how the colony is organised, and taste honey straight from the comb. Calm, close, and safer than it sounds."],
+ ["Jungle stroll","Any time","An unhurried walk into the trees along the ridge — tracks, medicinal plants, and the odd langur troop. Good just before the fire is lit."],
+ ["Trampoline","For the children","Netted and set on level ground beside the courtyard, in sight of the dining table. First thing they run to, last thing they leave."],
+ ["Archery","Supervised","A range at the edge of the field, with bows sized for adults and children. Someone will teach you the stance; the rest is practice."],
+ ["Books","Always open","A shelf of natural history, farming and Marathi fiction, with a good pile for children — and a diwan and a veranda to read them on."],
+ ["Board games","Rainy afternoons","Carrom, chess, Scrabble, Uno and a stack of card games. The monsoon fallback, and often the best evening of the trip."],
+ ["Campfire","Nightly, weather allowing","Lit in the courtyard after dinner. Roasted corn or fresh groundnut in season, someone's music, and the reason nobody goes to bed on time."]
+];
+document.getElementById("acts").innerHTML=ACTS.map(([t,tag,d])=>
+ `<li class="rv"><h3>${t}</h3><p class="tag">${tag}</p><p>${d}</p></li>`).join("");
+
+/* ── Scroll reveal ── */
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*70+"ms";io.observe(el)});
+
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
